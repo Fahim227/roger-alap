@@ -1,0 +1,14 @@
+# secrets
+.env
+
+# environment / IDE
+.venv/
+.idea/
+__pycache__/
+*.pyc
+
+# runtime data: uploaded documents, vector stores, logs
+data/
+chroma_smoke/
+src/logs/
+*.log
