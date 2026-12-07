@@ -8,7 +8,7 @@ retrieval:
   top_k: 4
 
 prompt:
-  persona: dengue   # dengue | project_analyst
+  persona: diabetes   # dengue | project_analyst | diabetes
 
 embeddings:
   provider: gemini
@@ -25,7 +25,9 @@ llm:
 
 vectordb:
   provider: chroma          # chroma | qdrant | pgvector
-  collection: dengue_docs
+  collections:
+    - dengue
+    - diabetes
   params:
     path: data/vector_store   # relative to the project root (where you run the server)
     # url: http://localhost:6333

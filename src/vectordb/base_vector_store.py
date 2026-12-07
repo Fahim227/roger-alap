@@ -14,22 +14,22 @@ class SearchResult:
 
 class BaseVectorStore(ABC):
 
-    def __init__(self, collection: str, dim: int):
-        self.collection_name = collection
+    def __init__(self, collection_names: list[str], dim: int):
+        self.collection_names = collection_names
         self.dim = dim
 
     @abstractmethod
-    def add(self, docs: list[Document], embeddings: list[list[float]]):
+    def add(self,collection_name:str, docs: list[Document], embeddings: list[list[float]]):
         ...
 
     @abstractmethod
-    def search(self, query_embedding: list[float], k: int = 4) -> list[SearchResult]:
+    def search(self,collection_name:str, query_embedding: list[float], k: int = 4) -> list[SearchResult]:
         ...
 
     @abstractmethod
-    def count(self) -> int:
+    def count(self,collection_name:str) -> int:
         ...
 
     @abstractmethod
-    def reset(self):
+    def reset(self,collection_name:str):
         ...

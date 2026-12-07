@@ -13,9 +13,9 @@ class Retriever:
         self.top_k = top_k
 
 
-    def search(self,question: str,
+    def search(self,question: str, collection_name:str,
                top_k: int | None = None,
                min_score: float = 0.3, ) -> list[SearchResult] :
         question_vector = self.embedder.embed_query(question)
-        search_results: list[SearchResult] = self.vector_store.search(question_vector,k=top_k or self.top_k)
+        search_results: list[SearchResult] = self.vector_store.search(collection_name,question_vector,k=top_k or self.top_k)
         return search_results

@@ -7,9 +7,11 @@ from src.vectordb.base_vector_store import BaseVectorStore, SearchResult
 
 
 class ChromaStore(BaseVectorStore):
-    
-    def __init__(self, collection: str, dim: int, path: str = "./chroma_db"):
-        super().__init__(collection, dim)
+
+    def __init__(self, collection_names: list[str], dim: int, path: str = "./chroma_db"):
+        super().__init__(collection_names, dim)
+        self.collections = {}
+        self.collection_names= collection_names
         self.persist_directory = path
         self._initialize_store()
 
@@ -19,15 +21,18 @@ class ChromaStore(BaseVectorStore):
             os.makedirs(self.persist_directory,exist_ok=True)
             self.client = chromadb.PersistentClient(path=self.persist_directory)
 
-            self.collection = self.client.get_or_create_collection(
-                name=self.collection_name,
-                metadata={"hnsw:space": "cosine"}
-            )
+            for collection_name in self.collection_names:
+                collection = self.client.get_or_create_collection(
+                    name=collection_name,
+                    metadata={"hnsw:space": "cosine"}
+                )
 
-            print(f"Opened collection {self.collection_name}")
+                self.collections[collection_name] = collection
+
+            print(f"Opened collection {self.collection_names}")
 
         except Exception as e:
-            print(f"Failed to create collection {self.collection_name} Error: {e}")
+            print(f"Failed to create collection {self.collection_names} Error: {e}")
             raise
 
     @staticmethod
@@ -41,7 +46,7 @@ class ChromaStore(BaseVectorStore):
         # chroma only accepts str/int/float/bool values
         return {k: v for k, v in metadata.items() if isinstance(v, (str, int, float, bool))}
 
-    def add(self, docs: list[Document], embeddings: list[list[float]]):
+    def add(self,collection_name:str, docs: list[Document], embeddings: list[list[float]]):
         if len(docs) != len(embeddings):
             raise ValueError("docs and embeddings must have same length")
 
@@ -69,7 +74,8 @@ class ChromaStore(BaseVectorStore):
             all_metadata.append(metadata)
             vectors.append(embedding)
         try:
-            self.collection.upsert(
+            collection = self.collections[collection_name]
+            collection.upsert(
                 ids=ids,
                 documents=texts,
                 metadatas=all_metadata,
@@ -80,8 +86,9 @@ class ChromaStore(BaseVectorStore):
             print(f"Failed to add {len(ids)} documents Error: {e}")
             raise
 
-    def search(self, query_embedding: list[float], k: int = 4) -> list[SearchResult]:
-        result = self.collection.query(
+    def search(self,collection_name:str, query_embedding: list[float], k: int = 4) -> list[SearchResult]:
+        collection = self.collections[collection_name]
+        result = collection.query(
             query_embeddings=[query_embedding],
             n_results=k,
             include=["documents", "metadatas", "distances"],
@@ -94,12 +101,12 @@ class ChromaStore(BaseVectorStore):
             )
         ]
 
-    def count(self) -> int:
-        return self.collection.count()
+    def count(self,collection_name:str) -> int:
+        return self.collections[collection_name].count()
 
-    def reset(self):
+    def reset(self,collection_name:str):
         try:
-            self.client.delete_collection(self.collection_name)
+            self.client.delete_collection(self.collections[collection_name])
         except Exception:
             pass  # collection did not exist
         self._initialize_store()

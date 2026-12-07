@@ -52,9 +52,12 @@ class Container:
         v, params = self._section("vectordb")
         e, e_params = self._section("embeddings")
         # one collection per embedding model → switching models never mixes vectors
-        collection = f"{v['collection']}__{slugify(e_params.get('model', e['provider']))}"
+        all_collections_names  = []
+        for collection_name in v['collections']:
+            collection = collection_name
+            all_collections_names.append(collection)
         print(f"Vector store: {v['provider']} {params}")
-        return get_vector_store(provider=v['provider'], collection=collection,
+        return get_vector_store(provider=v['provider'], collection_names=all_collections_names,
                                 dimension=self.get_embedder.dimension, **params)
 
     @cached_property
