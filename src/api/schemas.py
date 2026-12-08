@@ -6,7 +6,7 @@ from src.data.data import DiseaseType
 class AskRequest(BaseModel):
     question: str = Field(..., min_length=3, max_length=500,
                           examples=["Which painkiller should be avoided in dengue?"])
-    disease_type: DiseaseType
+    disease: DiseaseType
     top_k: int | None = Field(None, ge=1, le=10)
 
 

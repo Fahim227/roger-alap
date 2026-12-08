@@ -11,4 +11,4 @@ router = APIRouter()
 
 @router.post("/ask", response_model=AskResponse)
 def ask(req: AskRequest, service: QueryService = Depends(get_query_service)):
-    return service.ask(req.question,req.disease_type, top_k=req.top_k)
+    return service.ask(req.question,req.disease, top_k=req.top_k)

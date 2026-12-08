@@ -16,6 +16,6 @@ class IngestionService:
 
     def ingest_request(self,collection_name: str, docs: list[Document]) -> int:
         chunks = self.chunker.chunk_documents(docs)
-        chunk_vectors = self.embedder.embed_documents([c.page_content for c in chunks])
+        chunk_vectors =  self.embedder.embed_documents([c.page_content for c in chunks])
         self.store.add(collection_name,chunks,chunk_vectors)
         return len(chunks)
