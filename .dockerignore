@@ -1,0 +1,11 @@
+.env
+.venv/
+.git/
+.idea/
+.claude/
+__pycache__/
+*.pyc
+data/
+chroma_smoke/
+src/logs/
+*.log

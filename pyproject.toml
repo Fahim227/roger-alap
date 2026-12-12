@@ -13,8 +13,10 @@ dependencies = [
     "langchain-core>=1.8.5",
     "pymupdf>=2.2",
     "pypdf>=7.2.0",
+    "python-dotenv>=1.2.4",
     "python-multipart>=0.0.34",
     "python-slugify>=9.2.0",
+    "pyyaml>=6.0.4",
     "sentence-transformers>=6.3.0",
     "uvicorn>=0.54.0",
 ]
