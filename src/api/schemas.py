@@ -1,6 +1,6 @@
 from pydantic import BaseModel, Field
 
-from src.data.data import DiseaseType
+from src.types.disease_types import DiseaseType
 
 
 class AskRequest(BaseModel):

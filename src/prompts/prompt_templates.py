@@ -1,4 +1,4 @@
-from src.data.data import DiseaseType
+from src.types.disease_types import DiseaseType
 from src.prompts.chat_prompt import ChatPrompt
 from src.vectordb.base_vector_store import SearchResult
 

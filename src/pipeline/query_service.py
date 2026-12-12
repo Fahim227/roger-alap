@@ -1,5 +1,5 @@
 from src.prompts.prompt_templates import get_system_prompt_by_disease
-from src.data.data import DiseaseType
+from src.types.disease_types import DiseaseType
 from src.llm.llm_client import LLmClient
 from src.prompts.prompt_templates import SYSTEM_PROMPT, build_rag_prompt
 from src.retrieval.retriever import Retriever

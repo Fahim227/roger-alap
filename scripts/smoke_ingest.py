@@ -1,5 +1,5 @@
 # scripts/smoke_ingest.py
-# Run from project root:  python -m scripts.smoke_ingest data
+# Run from project root:  python -m scripts.smoke_ingest types
 import sys
 
 from src.retrieval.retriever import Retriever
@@ -8,9 +8,9 @@ from src.chunking.factory import get_chunker
 from src.embedding.factory import get_embedder
 from src.vectordb.factory import get_vector_store
 
-pdf_dir = sys.argv[1] if len(sys.argv) > 1 else "data"
+pdf_dir = sys.argv[1] if len(sys.argv) > 1 else "types"
 
-# ingest data
+# ingest types
 docs = DataLoader().load_all_pdfs(pdf_dir)
 assert docs, f"No pages loaded from {pdf_dir}/ — is there a PDF inside it?"
 print(f"1. Loaded {len(docs)} pages | preview: {docs[0]}")

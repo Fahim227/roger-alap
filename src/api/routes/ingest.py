@@ -7,7 +7,7 @@ from fastapi.params import Form
 
 from watchfiles.cli import resolve_path
 
-from src.data.data import DiseaseType
+from src.types.disease_types import DiseaseType
 from src.api.schemas import IngestJobResponse
 from src.api.jobs import IngestJob
 from src.api.dependecies import get_container
@@ -50,7 +50,7 @@ def upload_pdfs(
         container: Container = Depends(get_container),
 ):
     collection_name = disease_type.value
-    upload_dir = resolve_path(container.cfg["data"]["dir"]) / "upload"
+    upload_dir = resolve_path(container.cfg["types"]["dir"]) / "upload"
     upload_dir.mkdir(parents=True, exist_ok=True)
     log.info(f"Uploading {len(files)} files")
     saved: list[Path] = []
@@ -86,8 +86,8 @@ def job_status(job_id:str,container: Container = Depends(get_container)):
 @ingest_router.post("", response_model=IngestJobResponse, status_code=202)
 def ingest_data_folder(background: BackgroundTasks,
                        container: Container = Depends(get_container)):
-    """Re-ingest every PDF already in data/."""
-    paths = sorted(resolve_path(container.cfg["data"]["dir"]).glob("**/*.pdf"))
+    """Re-ingest every PDF already in types/."""
+    paths = sorted(resolve_path(container.cfg["types"]["dir"]).glob("**/*.pdf"))
     job = container.jobs.create_job([p.name for p in paths])
     background.add_task(_run_ingest, container, job, paths)
     return _to_response(job)
