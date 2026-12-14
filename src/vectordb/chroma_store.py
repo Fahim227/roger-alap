@@ -106,7 +106,7 @@ class ChromaStore(BaseVectorStore):
 
     def reset(self,collection_name:str):
         try:
-            self.client.delete_collection(self.collections[collection_name])
+            self.client.delete_collection(collection_name)
         except Exception:
             pass  # collection did not exist
         self._initialize_store()
