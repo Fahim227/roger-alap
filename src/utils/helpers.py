@@ -30,6 +30,12 @@ def _expand_env(value):
     return value
 
 
+def resolve_path(path: str | Path) -> Path:
+    """Absolute paths are kept; relative ones are resolved against the project root, not the cwd."""
+    p = Path(path)
+    return p if p.is_absolute() else (ROOT_DIR / p).resolve()
+
+
 @lru_cache
 def load_config(path: str = "config.yaml") -> list[Any] | dict[Any, Any] | str | Any:
     """Read config.yaml from the project root, with env vars filled in. Cached."""
